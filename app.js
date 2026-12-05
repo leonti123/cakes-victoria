@@ -134,13 +134,14 @@ form.addEventListener("submit", async e => {
   if (!/^(?:[78]\d{10}|\d{10})$/.test(f.phone.value.replace(/\D/g, ""))) f.phone.setCustomValidity("Проверьте номер телефона.");
   if (!form.reportValidity()) return;
   const comment = f.comment.value.trim().replace(/\s*\n\s*/g, "; ");
-  const details = ["Сайт Торты Виктории", "что: " + f.what.value, f.when.value.trim() && "когда: " + f.when.value.trim(), f.guests.value.trim() && "гостей/вес: " + f.guests.value.trim(), "начинка: " + f.filling.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
+  const details = ["Сайт cakesvictoria.ru", "что: " + f.what.value, f.when.value.trim() && "когда: " + f.when.value.trim(), f.guests.value.trim() && "гостей/вес: " + f.guests.value.trim(), "начинка: " + f.filling.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
   const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляем…"; sent.hidden = failed.hidden = true;
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
     if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
     form.reset(); sent.hidden = false;
+    if (typeof ym === 'function') ym(114899641, 'reachGoal', 'lead');
   } catch { failed.hidden = false; }
   finally { sendBtn.textContent = "Отправить заявку"; sendBtn.disabled = false; }
 });
@@ -149,3 +150,9 @@ form.addEventListener("submit", async e => {
 const fab = $(".fab");
 const fabTick = () => { const o = $("#order").getBoundingClientRect(); fab.classList.toggle("show", scrollY > 900 && o.top > innerHeight * .6); };
 addEventListener("scroll", fabTick, {passive: true}); fabTick();
+
+// Contact clicks, without sending contact details to analytics.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a && /^(tel:|https:\/\/(?:vk\.me|wa\.me|t\.me|max\.ru)\/)/.test(a.href) && typeof ym === 'function') ym(114899641, 'reachGoal', 'contact');
+});
