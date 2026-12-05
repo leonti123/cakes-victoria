@@ -124,7 +124,7 @@ $("#sendCalc").addEventListener("click", () => {
   toOrder();
 });
 
-const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+const LEAD_URL = "https://script.google.com/macros/s/AKfycbwaNhjbfEAlt9TJQ-vBaD-RxpSGvcHDklmD5N9kxU7sSBQvPS9VN5z-alcfNgk3i1UVhQ/exec";
 const form = $("#form"), sent = $("#sent"), failed = $("#failed"), sendBtn = form.querySelector('[type="submit"]');
 form.addEventListener("input", e => { if (e.target.setCustomValidity) e.target.setCustomValidity(""); sent.hidden = failed.hidden = true; });
 form.addEventListener("submit", async e => {
@@ -134,7 +134,7 @@ form.addEventListener("submit", async e => {
   if (!/^(?:[78]\d{10}|\d{10})$/.test(f.phone.value.replace(/\D/g, ""))) f.phone.setCustomValidity("Проверьте номер телефона.");
   if (!form.reportValidity()) return;
   const comment = f.comment.value.trim().replace(/\s*\n\s*/g, "; ");
-  const details = ["Макет cakes-victoria", "что: " + f.what.value, f.when.value.trim() && "когда: " + f.when.value.trim(), f.guests.value.trim() && "гостей/вес: " + f.guests.value.trim(), "начинка: " + f.filling.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
+  const details = ["Сайт Торты Виктории", "что: " + f.what.value, f.when.value.trim() && "когда: " + f.when.value.trim(), f.guests.value.trim() && "гостей/вес: " + f.guests.value.trim(), "начинка: " + f.filling.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
   const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляем…"; sent.hidden = failed.hidden = true;
   try {
